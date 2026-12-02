@@ -1,0 +1,62 @@
+{
+  "name": "ESGN — Error Alerts",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "79b609d1-71b3-493a-b142-f77a3ed3f8a2",
+      "name": "Error Trigger"
+    },
+    {
+      "parameters": {
+        "fromEmail": "alerts@example.com",
+        "toEmail": "alerts@example.com",
+        "subject": "=[ALERT] ESGN Tender Intelligence failed — {{ $json.execution.lastNodeExecuted }}",
+        "html": "=<h2>⚠️ ESGN Tender Intelligence failed</h2>\n<p><strong>Workflow:</strong> {{ $json.workflow.name }}</p>\n<p><strong>Failed node:</strong> {{ $json.execution.lastNodeExecuted }}</p>\n<p><strong>Error:</strong> {{ $json.execution.error.message }}</p>\n<p><strong>Time:</strong> {{ $now.toFormat('dd LLL yyyy, HH:mm') }}</p>\n<p><a href=\"{{ $json.execution.url }}\">Open failed execution</a></p>",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "cf55a0bf-1679-44f9-bad6-156cf8b5487a",
+      "name": "Send an Email",
+      "credentials": {
+        "smtp": {
+          "id": "REPLACE_WITH_YOUR_CREDENTIAL_ID",
+          "name": "SMTP account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Send an Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "nodeGroups": [],
+  "tags": []
+}

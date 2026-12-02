@@ -1,0 +1,25 @@
+# Secrets and credentials — never commit
+.env
+.env.*
+*.pem
+*.key
+*credentials*.json
+*service-account*.json
+gen-lang-client-*.json
+client_secret*.json
+
+# Raw (unsanitised) n8n exports — only sanitised copies belong in workflows/
+*-tested-*.json
+*.json.json
+n8n-data/
+.n8n/
+
+# Unredacted screenshots — keep only reviewed images in screenshots/
+screenshots/raw/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+*.log
